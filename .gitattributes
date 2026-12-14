@@ -1,0 +1,4 @@
+*.wxml linguist-language=HTML
+*.wxss linguist-language=CSS
+*.json linguist-documentation
+*.md linguist-documentation
