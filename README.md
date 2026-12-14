@@ -45,10 +45,6 @@
     └── store.js                  # 本地状态：购物车、地址、订单、评价、用户信息
 ```
 
-目录中的 `config/`、`custom-tab-bar/`、`src/`、`pages/favorite/` 为预留的空目录，当前未参与编译。
-
-## 页面路由
-
 | 路径 | 说明 | 进入方式 |
 | --- | --- | --- |
 | `pages/index/index` | 首页 | tabBar |
