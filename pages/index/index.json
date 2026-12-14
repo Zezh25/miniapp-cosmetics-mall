@@ -1,0 +1,9 @@
+{
+  "navigationBarTitleText": "化妆品商城",
+  "enablePullDownRefresh": true,
+  "backgroundTextStyle": "dark",
+  "onReachBottomDistance": 100,
+  "usingComponents": {
+    "product-card": "/components/product-card/product-card"
+  }
+}

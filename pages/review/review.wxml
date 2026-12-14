@@ -1,0 +1,42 @@
+<view class="page review-page">
+  <!-- 待评价商品摘要 -->
+  <view class="review-product card">
+    <image src="{{product.image}}" mode="aspectFill" />
+    <view><view class="review-product-name ellipsis-two">{{product.name}}</view><text>{{product.spec}}</text></view>
+  </view>
+
+  <view class="review-form card">
+    <!-- 星级评分 -->
+    <view class="rating-section">
+      <view class="form-title">商品评分</view>
+      <view class="rating-row">
+        <view class="rating-stars">
+          <text wx:for="{{stars}}" wx:key="*this" class="rating-star {{item <= rating ? 'active' : ''}}" data-rating="{{item}}" bindtap="setRating">★</text>
+        </view>
+        <text class="rating-label">{{ratingLabels[rating]}}</text>
+      </view>
+    </view>
+
+    <!-- 评价正文 -->
+    <view class="content-section">
+      <view class="form-title">使用感受</view>
+      <textarea class="review-textarea" value="{{content}}" maxlength="500" placeholder="分享商品质地、颜色、使用感受，帮助更多朋友挑选好物..." placeholder-class="placeholder" bindinput="onContentInput" />
+      <view class="word-count">{{content.length}} / 500</view>
+    </view>
+
+    <!-- 图片评价，最多上传三张 -->
+    <view class="photo-section">
+      <view class="form-title">上传图片 <text>（选填，最多3张）</text></view>
+      <view class="photo-grid">
+        <view class="photo-item" wx:for="{{images}}" wx:key="*this">
+          <image src="{{item}}" mode="aspectFill" />
+          <button class="remove-photo" data-index="{{index}}" bindtap="removePhoto">×</button>
+        </view>
+        <button wx:if="{{images.length < 3}}" class="add-photo" bindtap="chooseImages"><text>+</text><view>添加图片</view></button>
+      </view>
+    </view>
+  </view>
+
+  <button class="primary-button submit-review" loading="{{submitting}}" disabled="{{submitting}}" bindtap="submitReview">提交评价</button>
+  <view class="review-policy">真实、友善的评价，是美好生活的共同灵感</view>
+</view>

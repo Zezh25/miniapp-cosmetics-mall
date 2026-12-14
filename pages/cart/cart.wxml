@@ -1,0 +1,53 @@
+<view class="page cart-page {{cartList.length ? 'has-settlement' : ''}}">
+  <view class="cart-heading">
+    <view class="cart-title">购物车</view>
+    <view class="cart-delete" wx:if="{{cartList.length}}" bindtap="removeChecked">删除</view>
+  </view>
+
+  <!-- 有商品时展示可编辑购物车列表。 -->
+  <block wx:if="{{cartList.length}}">
+    <view class="cart-list">
+      <view class="cart-item card" wx:for="{{cartList}}" wx:key="key">
+        <checkbox-group class="item-check" data-key="{{item.key}}" bindchange="toggleItem">
+          <label><checkbox value="{{item.key}}" checked="{{item.checked}}" color="#f2849e" /></label>
+        </checkbox-group>
+        <image class="cart-product-image" src="{{item.image}}" mode="aspectFill" bindtap="goDetail" data-id="{{item.id}}" />
+        <view class="cart-product-info">
+          <view class="cart-product-name" bindtap="goDetail" data-id="{{item.id}}">{{item.name}}</view>
+          <view class="cart-spec ellipsis">{{item.spec}}</view>
+          <view class="cart-item-bottom">
+            <view class="cart-price"><text>¥</text>{{item.totalText}}</view>
+            <view class="quantity-stepper">
+              <view class="step-button {{item.quantity <= 1 ? 'disabled' : ''}}" bindtap="decrease" data-key="{{item.key}}">−</view>
+              <text class="quantity">{{item.quantity}}</text>
+              <view class="step-button" bindtap="increase" data-key="{{item.key}}">+</view>
+            </view>
+          </view>
+        </view>
+      </view>
+    </view>
+    <view class="cart-tip">勾选需要的商品后，再一起结算吧</view>
+  </block>
+
+  <!-- 空购物车提示及购物入口。 -->
+  <view wx:else class="empty-state empty-cart">
+    <view class="empty-cart-title">购物车还是空的</view>
+    <view class="empty-cart-tip">去挑选一些让自己心动的好物吧</view>
+    <button class="primary-button shopping-button" bindtap="goShopping">去逛逛</button>
+  </view>
+
+  <!-- 底部固定结算栏，仅勾选商品计入合计。 -->
+  <view wx:if="{{cartList.length}}" class="settlement-bar">
+    <view class="check-all" bindtap="toggleAll">
+      <view class="check-circle {{allChecked ? 'on' : ''}}">
+        <text wx:if="{{allChecked}}" class="check-tick">✓</text>
+      </view>
+      <text class="check-all-label">全选</text>
+    </view>
+    <view class="total-box">
+      <view class="total-line"><text>合计：</text><text class="total-price">¥{{totalPrice}}</text></view>
+      <view class="total-tip">已选 {{selectedCount}} 件，全场包邮</view>
+    </view>
+    <button class="checkout-button {{selectedCount === 0 ? 'disabled' : ''}}" bindtap="checkout">结算</button>
+  </view>
+</view>

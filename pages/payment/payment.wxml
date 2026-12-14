@@ -1,0 +1,25 @@
+<view class="page payment-page">
+  <!-- 模拟支付收银台：真实支付需服务端下单后调用微信支付。 -->
+  <view wx:if="{{!paid}}" class="payment-card card">
+    <view class="payment-title">收银台</view>
+    <view class="payment-amount"><text>¥</text>{{order.total}}</view>
+    <view class="payment-order">订单号：{{order.id}}</view>
+    <view class="payment-divider"></view>
+    <view class="pay-method">
+      <view class="wechat-mark">微</view>
+      <view class="pay-method-info"><view>微信支付</view><text>安全便捷，推荐使用</text></view>
+      <view class="pay-radio">✓</view>
+    </view>
+    <button class="pay-button" loading="{{paying}}" disabled="{{paying}}" bindtap="pay">{{paying ? '支付处理中' : '确认支付'}}</button>
+    <view class="payment-tip">当前为商城流程演示，不会产生真实扣款</view>
+  </view>
+
+  <view wx:else class="pay-success card">
+    <view class="success-icon">✓</view>
+    <view class="success-title">支付成功</view>
+    <view class="success-amount">¥{{order.total}}</view>
+    <view class="success-tip">好物正在为你准备中，请耐心等待</view>
+    <button class="primary-button success-home" bindtap="goHome">返回首页</button>
+    <button class="success-mine" bindtap="goMine">前往我的</button>
+  </view>
+</view>

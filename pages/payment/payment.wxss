@@ -1,0 +1,150 @@
+.payment-page {
+  padding-top: 40rpx;
+}
+
+.payment-card {
+  padding: 40rpx 36rpx;
+  text-align: center;
+}
+
+.payment-title {
+  color: #7f6971;
+  font-size: 28rpx;
+}
+
+.payment-amount {
+  margin-top: 32rpx;
+  color: #3e3035;
+  font-size: 72rpx;
+  font-weight: 600;
+}
+
+.payment-amount text {
+  margin-right: 8rpx;
+  font-size: 34rpx;
+}
+
+.payment-order {
+  margin-top: 16rpx;
+  color: #b09aa1;
+  font-size: 21rpx;
+}
+
+.payment-divider {
+  height: 1rpx;
+  margin: 36rpx 0 12rpx;
+  background: #f7e8ed;
+}
+
+.pay-method {
+  display: flex;
+  align-items: center;
+  padding: 24rpx 0 40rpx;
+  text-align: left;
+}
+
+.wechat-mark {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 72rpx;
+  height: 72rpx;
+  border-radius: 22rpx;
+  background: #e9f8ee;
+  color: #35a65a;
+  font-size: 28rpx;
+  font-weight: 600;
+}
+
+.pay-method-info {
+  flex: 1;
+  margin-left: 20rpx;
+  color: #59464d;
+  font-size: 28rpx;
+}
+
+.pay-method-info text {
+  display: block;
+  margin-top: 6rpx;
+  color: #ae989f;
+  font-size: 21rpx;
+}
+
+.pay-radio {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40rpx;
+  height: 40rpx;
+  border-radius: 50%;
+  background: #f2849e;
+  color: #ffffff;
+  font-size: 24rpx;
+}
+
+.pay-button {
+  height: 88rpx;
+  border-radius: 48rpx;
+  background: linear-gradient(135deg, #f59bb0, #f2849e);
+  color: #ffffff;
+  font-size: 29rpx;
+  font-weight: 500;
+  line-height: 88rpx;
+}
+
+.payment-tip {
+  margin-top: 24rpx;
+  color: #b7a1a8;
+  font-size: 20rpx;
+}
+
+.pay-success {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 72rpx 40rpx 48rpx;
+}
+
+.success-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 128rpx;
+  height: 128rpx;
+  border-radius: 50%;
+  background: #fff0f4;
+  color: #f2849e;
+  font-size: 68rpx;
+}
+
+.success-title {
+  margin-top: 28rpx;
+  font-size: 38rpx;
+  font-weight: 600;
+}
+
+.success-amount {
+  margin-top: 20rpx;
+  color: #df6d89;
+  font-size: 48rpx;
+  font-weight: 600;
+}
+
+.success-tip {
+  margin-top: 16rpx;
+  color: #a18b93;
+  font-size: 24rpx;
+}
+
+.success-home {
+  width: 100%;
+  margin-top: 48rpx;
+}
+
+.success-mine {
+  height: 72rpx;
+  margin-top: 16rpx;
+  color: #9e8790;
+  font-size: 25rpx;
+  line-height: 72rpx;
+}

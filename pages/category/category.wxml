@@ -1,0 +1,51 @@
+<view class="page category-page">
+  <!-- 分类页全店搜索 -->
+  <view class="category-search">
+    <view class="search-symbol"></view>
+    <input value="{{keyword}}" placeholder="搜索当前商城商品" placeholder-class="placeholder" confirm-type="search" bindinput="onKeywordInput" bindconfirm="onSearch" />
+    <button class="search-submit" bindtap="onSearch">搜索</button>
+  </view>
+
+  <view class="category-body">
+    <!-- 一级分类侧边栏，选中项保留至下次进入。 -->
+    <scroll-view class="primary-sidebar" scroll-y="true" enhanced="true" show-scrollbar="false">
+      <view wx:for="{{categories}}" wx:key="name" class="primary-item {{activePrimary === item.name ? 'active' : ''}}" bindtap="selectPrimary" data-name="{{item.name}}">
+        <view class="active-bar"></view>
+        <text>{{item.name}}</text>
+      </view>
+    </scroll-view>
+
+    <view class="category-content">
+      <!-- 当前一级分类下的二级分类网格 -->
+      <view class="sub-card card">
+        <view class="sub-heading">
+          <text>{{activePrimary}}</text>
+          <text class="sub-heading-tip">精选分类</text>
+        </view>
+        <view class="sub-grid">
+          <view class="sub-item {{activeSub === item.name && !keyword ? 'active' : ''}}" wx:for="{{children}}" wx:key="name" bindtap="selectSub" data-name="{{item.name}}">
+            <view class="sub-image-wrap"><image class="sub-image" src="{{item.image}}" mode="aspectFill" lazy-load="true" /></view>
+            <text class="sub-name ellipsis">{{item.name}}</text>
+          </view>
+        </view>
+      </view>
+
+      <!-- 二级分类或搜索结果商品列表 -->
+      <view class="list-heading">
+        <text class="list-title">{{keyword ? '全店搜索' : activeSub}}</text>
+        <text class="list-count">{{filteredProducts.length}} 件商品</text>
+      </view>
+      <view wx:if="{{filteredProducts.length}}" class="category-products">
+        <view wx:for="{{filteredProducts}}" wx:key="id" class="category-product-cell">
+          <product-card product="{{item}}" simple="true" bind:tapproduct="goDetail" />
+        </view>
+      </view>
+      <view wx:else class="category-empty card">
+        <view class="empty-bottle"></view>
+        <view class="empty-title">暂时没有相关商品</view>
+        <view class="empty-tip">试试其他分类或关键词</view>
+        <button wx:if="{{keyword}}" class="clear-search" bindtap="clearSearch">清除搜索</button>
+      </view>
+    </view>
+  </view>
+</view>

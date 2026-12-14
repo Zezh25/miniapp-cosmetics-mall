@@ -1,0 +1,31 @@
+<view class="page orders-page">
+  <view wx:if="{{orders.length}}">
+    <view class="order-block card" wx:for="{{orders}}" wx:key="id">
+      <view class="order-block-head">
+        <text class="order-no">订单号 {{item.id}}</text>
+        <text class="order-status">{{item.status}}</text>
+      </view>
+      <view class="order-item" wx:for="{{item.items}}" wx:for-item="goods" wx:key="key">
+        <image class="order-goods-image" src="{{goods.image}}" mode="aspectFill" />
+        <view class="order-goods-info">
+          <view class="order-goods-name ellipsis-two">{{goods.name}}</view>
+          <view class="order-goods-spec ellipsis">{{goods.spec}}</view>
+        </view>
+        <view class="order-goods-price">
+          <text>¥{{goods.priceText}}</text>
+          <text>× {{goods.quantity}}</text>
+        </view>
+      </view>
+      <view class="order-block-foot">
+        <text class="order-date">{{item.createdAt}}</text>
+        <text class="order-total">共 {{item.itemCount}} 件 · 实付 ¥{{item.total}}</text>
+      </view>
+    </view>
+  </view>
+
+  <view wx:else class="empty-state card orders-empty">
+    <view class="empty-order-title">暂无{{status ? status : '相关'}}订单</view>
+    <view>去挑选一些让自己心动的好物吧</view>
+    <button class="primary-button back-shopping" bindtap="backShopping">去逛逛</button>
+  </view>
+</view>

@@ -1,0 +1,33 @@
+<view class="page address-page">
+  <view class="address-heading"><view class="section-title">收货地址</view><text>{{selectMode ? '点击地址用于当前订单' : '管理常用收货地址'}}</text></view>
+
+  <view wx:if="{{addresses.length}}" class="address-list">
+    <view class="address-item card" wx:for="{{addresses}}" wx:key="id" bindtap="selectAddress" data-id="{{item.id}}">
+      <view class="address-main">
+        <view class="address-user"><text>{{item.name}}</text><text>{{item.mobile}}</text><text wx:if="{{item.isDefault}}" class="default-badge">默认</text></view>
+        <view class="address-text">{{item.region}} {{item.detail}}</view>
+      </view>
+      <view class="address-tools">
+        <button class="default-button" catchtap="setDefault" data-id="{{item.id}}"><text class="default-radio {{item.isDefault ? 'active' : ''}}">{{item.isDefault ? '✓' : ''}}</text>{{item.isDefault ? '默认地址' : '设为默认'}}</button>
+        <view><button catchtap="editAddress" data-id="{{item.id}}">编辑</button><button class="delete-address" catchtap="deleteAddress" data-id="{{item.id}}">删除</button></view>
+      </view>
+    </view>
+  </view>
+
+  <view wx:else class="empty-state card"><view class="empty-address-icon">收</view><view class="empty-address-title">还没有收货地址</view><view>新增地址后即可快捷结算</view></view>
+  <button class="primary-button add-address" bindtap="addAddress">+ 新增收货地址</button>
+
+  <!-- 新增 / 编辑地址弹窗 -->
+  <view wx:if="{{showForm}}" class="address-form-layer">
+    <view class="form-mask" bindtap="closeForm"></view>
+    <view class="address-form">
+      <view class="form-heading">{{editingId ? '编辑地址' : '新增地址'}}<button bindtap="closeForm">×</button></view>
+      <view class="form-row"><text>收货人</text><input value="{{form.name}}" data-field="name" bindinput="onFieldInput" placeholder="请输入姓名" /></view>
+      <view class="form-row"><text>手机号</text><input value="{{form.mobile}}" data-field="mobile" bindinput="onFieldInput" type="number" maxlength="11" placeholder="请输入11位手机号" /></view>
+      <view class="form-row"><text>所在地区</text><input value="{{form.region}}" data-field="region" bindinput="onFieldInput" placeholder="省 市 区，如：上海市 上海市 徐汇区" /></view>
+      <view class="form-row detail-row"><text>详细地址</text><textarea value="{{form.detail}}" data-field="detail" bindinput="onFieldInput" placeholder="街道、小区、楼栋和门牌号" /></view>
+      <view class="form-default"><text>设为默认地址</text><switch checked="{{form.isDefault}}" color="#f2849e" bindchange="onDefaultChange" /></view>
+      <button class="primary-button save-address" bindtap="saveAddress">保存地址</button>
+    </view>
+  </view>
+</view>

@@ -1,0 +1,35 @@
+<view class="page home-page">
+  <!-- 美妆活动 Banner -->
+  <swiper class="banner-swiper" indicator-dots="true" indicator-color="rgba(255,255,255,.55)" indicator-active-color="#ffffff" autoplay="true" interval="3500" duration="450" circular="true">
+    <swiper-item wx:for="{{banners}}" wx:key="id">
+      <view class="banner-item" bindtap="showBanner" data-title="{{item.title}}">
+        <image class="banner-image" src="{{item.image}}" mode="aspectFill" />
+        <view class="banner-mask"></view>
+        <view class="banner-copy">
+          <view class="banner-title">{{item.title}}</view>
+          <view class="banner-subtitle">{{item.subtitle}}</view>
+        </view>
+      </view>
+    </swiper-item>
+  </swiper>
+
+  <!-- 五个快捷分类，一行展示。 -->
+  <view class="quick-card card">
+    <view class="quick-item" wx:for="{{quickLinks}}" wx:key="name" hover-class="quick-hover" bindtap="goQuickCategory" data-item="{{item}}">
+      <view class="quick-icon-wrap"><image class="quick-icon" src="{{item.icon}}" mode="aspectFit" /></view>
+      <text class="quick-name">{{item.name}}</text>
+    </view>
+  </view>
+
+  <!-- 爆款推荐：每次加载六件，两列展示。 -->
+  <view class="section-head">
+    <view class="section-title">爆款推荐</view>
+    <view class="section-more">人气美妆 · 精选好物</view>
+  </view>
+  <view class="product-grid">
+    <view class="product-cell" wx:for="{{displayProducts}}" wx:key="id">
+      <product-card product="{{item}}" bind:tapproduct="goDetail" />
+    </view>
+  </view>
+  <view wx:if="{{displayProducts.length}}" class="load-status">{{hasMore ? '上拉加载更多好物' : '— 已经到底啦 —'}}</view>
+</view>

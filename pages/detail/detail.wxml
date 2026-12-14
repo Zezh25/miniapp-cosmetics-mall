@@ -1,0 +1,122 @@
+<view class="detail-page" wx:if="{{product.id}}">
+  <!-- 非 tabBar 页，左上角返回由原生导航栏提供。 -->
+  <view class="gallery-wrap">
+    <swiper id="gallerySwiper" class="product-swiper" current="{{swiperCurrent}}" bindchange="onSwiperChange" indicator-dots="true" indicator-color="rgba(255,255,255,.6)" indicator-active-color="#f2849e" circular="true">
+      <swiper-item wx:for="{{product.images}}" wx:key="*this">
+        <image class="gallery-image" src="{{item}}" mode="aspectFill" bindtap="previewGallery" data-current="{{item}}" />
+      </swiper-item>
+    </swiper>
+    <view wx:if="{{product.images.length > 1}}" class="gallery-arrow gallery-arrow-left" catchtap="prevSlide">‹</view>
+    <view wx:if="{{product.images.length > 1}}" class="gallery-arrow gallery-arrow-right" catchtap="nextSlide">›</view>
+    <view class="gallery-count">{{product.images.length}} 张实拍图</view>
+  </view>
+
+  <!-- 商品名称、标签、价格与库存信息 -->
+  <view class="info-card">
+    <view class="price-row">
+      <view class="detail-price"><text>¥</text>{{product.priceText}}</view>
+      <text class="detail-original">¥{{product.originalPriceText}}</text>
+      <view class="sales-text">已售 {{product.sales}} 件</view>
+    </view>
+    <view class="detail-name">{{product.name}}</view>
+    <view class="tag-list"><text class="beauty-tag" wx:for="{{product.tags}}" wx:key="*this">{{item}}</text></view>
+    <view class="stock-row"><text>库存 {{product.stock}} 件</text><text>运费：包邮</text></view>
+  </view>
+
+  <!-- 规格选择入口，打开底部 SKU 弹窗。 -->
+  <view class="sku-entry card" bindtap="openSku" data-action="cart">
+    <view class="sku-entry-label">选择</view>
+    <view class="sku-selected ellipsis">{{selectedSpec}}</view>
+    <text class="entry-arrow">›</text>
+  </view>
+  <view class="service-card card">
+    <text class="service-title">服务</text>
+    <text>正品保障</text><text class="service-dot">·</text><text>七天无理由</text><text class="service-dot">·</text><text>极速退款</text>
+  </view>
+
+  <!-- 商品详情 / 参数 / 评价 Tab -->
+  <view class="detail-content card">
+    <view class="detail-tabs">
+      <view class="detail-tab {{activeTab === 'detail' ? 'active' : ''}}" data-tab="detail" bindtap="switchTab">商品详情</view>
+      <view class="detail-tab {{activeTab === 'params' ? 'active' : ''}}" data-tab="params" bindtap="switchTab">参数</view>
+      <view class="detail-tab {{activeTab === 'reviews' ? 'active' : ''}}" data-tab="reviews" bindtap="switchTab">评价（{{reviews.length}}）</view>
+    </view>
+
+    <view wx:if="{{activeTab === 'detail'}}" class="rich-detail">
+      <rich-text nodes="{{detailNodes}}"></rich-text>
+      <view wx:if="{{product.shadeImages && product.shadeImages.length}}" class="shade-section">
+        <view class="shade-title">{{shadeTitle}}</view>
+        <view class="shade-list">
+          <view class="shade-item" wx:for="{{product.shadeImages}}" wx:for-item="shade" wx:key="name" bindtap="selectShade" data-src="{{shade.src}}">
+            <image class="shade-image {{product.images[swiperCurrent] === shade.src ? 'active' : ''}}" src="{{shade.src}}" mode="aspectFill" />
+            <text class="shade-name">{{shade.name}}</text>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <view wx:elif="{{activeTab === 'params'}}" class="params-table">
+      <view class="param-row" wx:for="{{params}}" wx:key="name">
+        <view class="param-name">{{item.name}}</view>
+        <view class="param-value">{{item.value}}</view>
+      </view>
+    </view>
+
+    <view wx:else class="reviews-wrap">
+      <view class="review-summary">
+        <view><text class="review-score">4.9</text><text class="review-score-tip"> / 5 综合评分</text></view>
+        <button class="write-review" bindtap="goReview">写评价</button>
+      </view>
+      <view class="review-item" wx:for="{{reviews}}" wx:for-item="review" wx:key="id">
+        <image class="review-avatar" src="{{review.avatar}}" mode="aspectFill" />
+        <view class="review-main">
+          <view class="review-user-row"><text>{{review.nickname}}</text><text class="review-date">{{review.date}}</text></view>
+          <view class="review-stars"><text class="star-on">{{review.starText}}</text><text class="star-off">{{review.emptyStarText}}</text></view>
+          <view class="review-text">{{review.content}}</view>
+          <view class="review-images" wx:if="{{review.images.length}}">
+            <image wx:for="{{review.images}}" wx:for-item="photo" wx:key="*this" src="{{photo}}" mode="aspectFill" bindtap="previewReviewImage" data-images="{{review.images}}" data-current="{{photo}}" />
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 底部固定操作栏，均先选择 SKU 再执行动作。 -->
+  <view class="detail-actions">
+    <button class="add-cart-button" bindtap="openSku" data-action="cart">加入购物车</button>
+    <button class="buy-now-button" bindtap="openSku" data-action="buy">立即购买</button>
+  </view>
+
+  <!-- SKU 底部弹窗 -->
+  <view wx:if="{{skuVisible}}" class="sku-layer">
+    <view class="sku-mask" bindtap="closeSku"></view>
+    <view class="sku-panel">
+      <button class="sku-close" bindtap="closeSku">×</button>
+      <view class="sku-product">
+        <image class="sku-image" src="{{skuImage || product.image}}" mode="aspectFill" />
+        <view class="sku-product-info">
+          <view class="sku-price"><text>¥</text>{{totalPriceText}}</view>
+          <view class="sku-stock">单价 ¥{{unitPriceText}} · 库存 {{product.stock}} 件</view>
+          <view class="sku-current ellipsis">已选：{{selectedSpec}}</view>
+        </view>
+      </view>
+      <scroll-view class="sku-scroll" scroll-y="true">
+        <view class="sku-group" wx:for="{{skuGroups}}" wx:for-item="group" wx:for-index="groupIndex" wx:key="name">
+          <view class="sku-group-name">{{group.name}}</view>
+          <view class="sku-options">
+            <button wx:for="{{group.values}}" wx:for-item="option" wx:for-index="optionIndex" wx:key="text" class="sku-option {{option.selected ? 'selected' : ''}}" data-group-index="{{groupIndex}}" data-option-index="{{optionIndex}}" bindtap="selectSku">{{option.text}}</button>
+          </view>
+        </view>
+        <view class="sku-quantity-row">
+          <view class="sku-group-name">数量</view>
+          <view class="sku-stepper">
+            <button bindtap="decreaseQuantity">−</button>
+            <text>{{quantity}}</text>
+            <button bindtap="increaseQuantity">+</button>
+          </view>
+        </view>
+      </scroll-view>
+      <button class="sku-confirm" bindtap="confirmSku">{{skuAction === 'buy' ? '确认并立即购买' : '确认加入购物车'}}</button>
+    </view>
+  </view>
+</view>

@@ -1,0 +1,48 @@
+<view class="page order-page">
+  <!-- 收货地址：从地址列表选择后自动回填。 -->
+  <view class="address-card card" bindtap="chooseAddress">
+    <view class="address-pin">收</view>
+    <view wx:if="{{address.id}}" class="address-info">
+      <view class="address-user"><text>{{address.name}}</text><text>{{address.mobile}}</text></view>
+      <view class="address-detail">{{address.region}} {{address.detail}}</view>
+    </view>
+    <view wx:else class="address-info address-placeholder">请选择收货地址</view>
+    <text class="address-arrow">›</text>
+    <view class="address-line"></view>
+  </view>
+
+  <!-- 待结算商品清单 -->
+  <view wx:if="{{items.length}}" class="order-products card">
+    <view class="order-block-title">商品清单 <text>共 {{itemCount}} 件</text></view>
+    <view class="order-product" wx:for="{{items}}" wx:key="key">
+      <image src="{{item.image}}" mode="aspectFill" />
+      <view class="order-product-info">
+        <view class="order-product-name ellipsis-two">{{item.name}}</view>
+        <view class="order-product-spec ellipsis">{{item.spec}}</view>
+        <view class="order-product-price"><text>¥{{item.priceText}}</text><text>× {{item.quantity}}</text></view>
+      </view>
+    </view>
+  </view>
+
+  <block wx:if="{{items.length}}">
+    <!-- 金额汇总 -->
+    <view class="amount-card card">
+      <view class="amount-row"><text>商品合计</text><text>¥{{subtotalText}}</text></view>
+      <view class="amount-row"><text>运费</text><text>包邮</text></view>
+      <view class="amount-row amount-total"><text>实付</text><text>¥{{totalText}}</text></view>
+    </view>
+    <view class="order-note">提交订单即表示同意商城交易规则</view>
+  </block>
+
+  <view wx:else class="empty-state card">
+    <view class="empty-order-title">暂无待结算商品</view>
+    <view>请先挑选商品后再来结算</view>
+    <button class="primary-button back-shopping" bindtap="backShopping">去挑选商品</button>
+  </view>
+
+  <!-- 底部固定提交栏 -->
+  <view wx:if="{{items.length}}" class="submit-bar">
+    <view class="submit-total"><text>实付：</text><text>¥{{totalText}}</text></view>
+    <button class="submit-order" bindtap="submitOrder">提交订单</button>
+  </view>
+</view>

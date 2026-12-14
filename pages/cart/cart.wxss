@@ -1,0 +1,261 @@
+.cart-page {
+  padding-top: 16rpx;
+}
+
+.cart-page.has-settlement {
+  padding-bottom: 180rpx;
+}
+
+.cart-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16rpx 4rpx 24rpx;
+}
+
+.cart-title {
+  font-size: 40rpx;
+  font-weight: 600;
+}
+
+.cart-delete {
+  padding: 8rpx 26rpx;
+  border-radius: 30rpx;
+  background: #ffffff;
+  box-shadow: 0 4rpx 14rpx rgba(126, 76, 90, .07);
+  color: #c9788c;
+  font-size: 23rpx;
+  line-height: 32rpx;
+}
+
+.cart-list {
+  display: flex;
+  flex-direction: column;
+  gap: 20rpx;
+}
+
+.cart-item {
+  display: flex;
+  align-items: center;
+  padding: 24rpx 20rpx;
+}
+
+.item-check {
+  flex: none;
+  margin-right: 12rpx;
+}
+
+.cart-item checkbox,
+.check-all checkbox {
+  transform: scale(.82);
+}
+
+.cart-product-image {
+  flex: none;
+  width: 168rpx;
+  height: 168rpx;
+  border-radius: 16rpx;
+  background: #fff1f4;
+}
+
+.cart-product-info {
+  flex: 1;
+  min-width: 0;
+  margin-left: 18rpx;
+}
+
+/* 商品名称单行完整展示，规格与价格依次另起一行。 */
+.cart-product-name {
+  overflow: hidden;
+  color: #5b484f;
+  font-size: 26rpx;
+  font-weight: 500;
+  line-height: 34rpx;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.cart-spec {
+  display: inline-block;
+  max-width: 100%;
+  margin-top: 10rpx;
+  padding: 6rpx 12rpx;
+  overflow: hidden;
+  border-radius: 8rpx;
+  background: #fff5f7;
+  color: #a18a92;
+  font-size: 21rpx;
+}
+
+.cart-item-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12rpx;
+  margin-top: 20rpx;
+}
+
+.cart-price {
+  flex: none;
+  color: #df6d89;
+  font-size: 32rpx;
+  font-weight: 600;
+}
+
+.cart-price text {
+  margin-right: 2rpx;
+  font-size: 21rpx;
+}
+
+.quantity-stepper {
+  display: flex;
+  flex: none;
+  align-items: center;
+  overflow: hidden;
+  border: 1rpx solid #f0dfe4;
+  border-radius: 12rpx;
+  background: #ffffff;
+}
+
+.step-button {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 48rpx;
+  height: 48rpx;
+  background: #fff8fa;
+  color: #6f5961;
+  font-size: 28rpx;
+  line-height: 1;
+}
+
+.step-button.disabled {
+  color: #d8c8cd;
+}
+
+.quantity {
+  flex: none;
+  width: 48rpx;
+  color: #59474d;
+  font-size: 24rpx;
+  line-height: 48rpx;
+  text-align: center;
+}
+
+.cart-tip {
+  padding: 32rpx 0;
+  color: #b29ca3;
+  font-size: 22rpx;
+  text-align: center;
+}
+
+.empty-cart {
+  min-height: 72vh;
+}
+
+.empty-cart-title {
+  margin-bottom: 12rpx;
+  color: #5b484f;
+  font-size: 34rpx;
+  font-weight: 500;
+}
+
+.empty-cart-tip {
+  color: #aa959c;
+  font-size: 25rpx;
+}
+
+.shopping-button {
+  margin-top: 40rpx;
+}
+
+.settlement-bar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  min-height: 112rpx;
+  padding: 16rpx 24rpx calc(16rpx + env(safe-area-inset-bottom));
+  border-top: 1rpx solid #f7e8ec;
+  background: rgba(255, 255, 255, .98);
+  box-shadow: 0 -6rpx 24rpx rgba(126, 76, 90, .06);
+}
+
+.check-all {
+  display: flex;
+  flex: none;
+  align-items: center;
+  margin-right: 20rpx;
+}
+
+.check-circle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32rpx;
+  height: 32rpx;
+  margin-right: 8rpx;
+  border: 1rpx solid #eccbd3;
+  border-radius: 50%;
+  background: #ffffff;
+}
+
+.check-circle.on {
+  border-color: #f2849e;
+  background: #f2849e;
+}
+
+.check-tick {
+  color: #ffffff;
+  font-size: 20rpx;
+  line-height: 1;
+}
+
+.check-all-label {
+  color: #766169;
+  font-size: 24rpx;
+}
+
+.total-box {
+  flex: 1;
+  min-width: 0;
+  text-align: right;
+}
+
+.total-line {
+  font-size: 23rpx;
+}
+
+.total-price {
+  color: #df6d89;
+  font-size: 34rpx;
+  font-weight: 600;
+}
+
+.total-tip {
+  margin-top: 2rpx;
+  color: #b19ba2;
+  font-size: 19rpx;
+}
+
+.checkout-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 168rpx;
+  height: 76rpx;
+  margin-left: 20rpx;
+  border-radius: 44rpx;
+  background: linear-gradient(135deg, #f59bb0, #f2849e);
+  color: #ffffff;
+  font-size: 28rpx;
+  font-weight: 500;
+}
+
+.checkout-button.disabled {
+  background: #efc5cf;
+}

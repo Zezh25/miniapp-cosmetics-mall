@@ -1,0 +1,45 @@
+<view class="page mine-page">
+  <!-- 用户资料与登录区域 -->
+  <view class="profile-card">
+    <view class="profile-decoration decoration-one"></view>
+    <view class="profile-decoration decoration-two"></view>
+    <image class="avatar" src="{{loggedIn ? loginAvatar : defaultAvatar}}" mode="aspectFill" />
+    <view class="profile-info">
+      <block wx:if="{{loggedIn}}">
+        <view class="nickname ellipsis">{{userInfo.nickName}}</view>
+        <view class="profile-subtitle">愿每一天，都有好气色</view>
+      </block>
+      <block wx:else>
+        <view class="nickname">你好，新朋友</view>
+        <view class="login-button" bindtap="login" hover-class="login-button-hover">登录</view>
+      </block>
+    </view>
+  </view>
+
+  <!-- 订单快捷入口 -->
+  <view class="order-card card">
+    <view class="block-title">我的订单</view>
+    <view class="order-grid">
+      <button class="order-item" wx:for="{{orderEntries}}" wx:key="name" bindtap="showOrder" data-name="{{item.name}}">
+        <view class="order-icon">{{item.icon}}</view>
+        <text>{{item.name}}</text>
+      </button>
+    </view>
+  </view>
+
+  <!-- 常用功能菜单，收藏和地址跳转独立页面。 -->
+  <view class="menu-card card">
+    <view class="menu-item" wx:for="{{menus}}" wx:key="name" bindtap="openMenu" data-item="{{item}}" hover-class="menu-item-hover">
+      <view class="menu-left">
+        <view class="menu-icon">{{item.icon}}</view>
+        <text>{{item.name}}</text>
+      </view>
+      <view class="menu-right">
+        <text class="arrow">›</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="brand-note">BEAUTY · 简单一点，美好一点</view>
+  <button wx:if="{{loggedIn}}" class="logout-button" bindtap="logout">退出登录</button>
+</view>
