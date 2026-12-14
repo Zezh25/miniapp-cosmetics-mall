@@ -96,7 +96,7 @@
 - 本项目为前端演示 Demo，未接入真实后端与微信支付；支付环节通过定时器模拟成功回调，不产生任何真实交易。
 
 ## 主要功能展示
-<p align="center">
+<p align="left">
 <img width="241" height="488" alt="image" src="https://github.com/user-attachments/assets/cdf62bdc-b14b-4c8e-b6a1-ab201e7ec32b" />
 <img width="240" height="486" alt="image" src="https://github.com/user-attachments/assets/35678bc8-f92a-4977-8b95-b8685f6d57a3" />
     <br>
